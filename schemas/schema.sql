@@ -2,11 +2,7 @@
 CREATE TYPE order_status AS ENUM ('RECEBIDO', 'EM_PREPARACAO', 'PRONTO', 'FINALIZADO', 'CANCELADO');
 CREATE TYPE payment_status AS ENUM ('PENDENTE', 'PAGO', 'RECUSADO');
 
--- Tabela para as categorias dos produtos.
-CREATE TABLE category (
-    id BIGSERIAL PRIMARY KEY,
-    name VARCHAR(100) NOT NULL UNIQUE
-);
+
 
 -- Tabela para os clientes.
 CREATE TABLE customer (
@@ -18,20 +14,7 @@ CREATE TABLE customer (
     CONSTRAINT chk_cpf CHECK (cpf ~ '^[0-9]{11}$')
 );
 
--- Tabela para os produtos.
-CREATE TABLE product (
-    id BIGSERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    price NUMERIC(10, 2) NOT NULL,
-    description TEXT,
-    image_url VARCHAR(255),
-    is_active BOOLEAN NOT NULL DEFAULT TRUE,
-    category_id BIGINT NOT NULL,
-    -- Chave estrangeira que garante a integridade referencial com a tabela 'category'.
-    CONSTRAINT fk_product_category
-        FOREIGN KEY (category_id)
-        REFERENCES category (id)
-);
+
 
 -- Tabela para os pedidos.
 CREATE TABLE orders (
